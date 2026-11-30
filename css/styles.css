@@ -528,3 +528,143 @@ transform .8s ease;
 nav{
     display:none;
 }
+
+
+/* FOOTER */
+
+.footer {
+    background: var(--card);
+    color: var(--text);
+    padding: 4.5rem 5% 0;
+    margin-top: 0;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-bottom: 3.5rem;
+
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1.3fr;
+    gap: 3rem;
+}
+
+/* BRAND */
+
+.footer-brand h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--sage);
+    margin-bottom: 0.2rem;
+}
+
+.footer-brand span {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.footer-brand p {
+    margin-top: 1.5rem;
+    max-width: 280px;
+    line-height: 1.8;
+    color: #666;
+}
+
+/* COLUMNS */
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.footer-column h3 {
+    font-family: 'Manrope', sans-serif;
+    color: var(--terracotta);
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.footer-column a {
+    color: var(--text);
+    text-decoration: none;
+    transition: var(--transition);
+    width: fit-content;
+}
+
+.footer-column a:hover {
+    color: var(--sage);
+    transform: translateX(3px);
+}
+
+.footer-contact p {
+    color: #666;
+}
+
+/* INSTAGRAM */
+
+.footer-instagram {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+    font-weight: 600;
+    color: var(--sage) !important;
+}
+
+.footer-instagram svg {
+    width: 23px;
+    height: 23px;
+    transition: var(--transition);
+}
+
+.footer-instagram:hover svg {
+    transform: scale(1.15);
+    color: var(--terracotta);
+}
+
+/* COPYRIGHT */
+
+.footer-bottom {
+    background: var(--green-soft);
+    margin: 0 -5.56%;
+    padding: 1rem 5.56%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+
+    font-size: 0.9rem;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .footer {
+        padding-top: 3rem;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.2rem 5%;
+    }
+
+}
