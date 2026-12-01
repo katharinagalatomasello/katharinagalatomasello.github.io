@@ -16,22 +16,42 @@
 </head>
 <body>
   
+
 <header class="header">
+
   <div class="logo">
     Katharina Gala Tomasello
   </div>
 
-  <nav>
+  <nav class="nav-menu" id="nav-menu">
     <a href="#about">Sobre mí</a>
     <a href="#services">Servicios</a>
     <a href="#portfolio">Portfolio</a>
     <a href="#contact">Contacto</a>
   </nav>
 
-  <button id="language-switch">
-    ES | EN
-  </button>
+  <div class="header-controls">
+
+    <button id="language-switch">
+      ES | EN
+    </button>
+
+    <button
+      class="menu-toggle"
+      id="menu-toggle"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="nav-menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+
 </header>
+
 
 <section class="hero">
 
