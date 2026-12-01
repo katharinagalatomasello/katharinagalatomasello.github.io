@@ -38,16 +38,15 @@
 <main class="project-page">
 
   <!-- INTRODUCCIÓN -->
+<section class="project-hero">
+  <div class="project-hero-overlay"></div>
 
-  <section class="project-hero">
-
+  <div class="project-hero-content">
     <a href="../index.html#portfolio" class="back-link">
       ← Volver al portfolio
     </a>
 
-    <span class="project-tag">
-      Área de especialización
-    </span>
+    <span class="project-tag">Área de especialización</span>
 
     <h1>Traducción<br>técnico-científica</h1>
 
@@ -58,29 +57,24 @@
 
     <div class="project-divider"></div>
 
-    <!-- INFORMACIÓN DEL PROYECTO -->
-
     <div class="project-info">
-
       <div>
         <span class="info-label">Área</span>
         <p>Medicina</p>
       </div>
 
       <div>
-        <span class="info-label">Combinación lingüística</span>
-        <p>Inglés → Español</p>
+        <span class="info-label">Par lingüístico</span>
+        <p>Inglés → Español </p>
       </div>
 
       <div>
         <span class="info-label">Tipo de proyecto</span>
         <p>Traducción académica</p>
       </div>
-
     </div>
-
-  </section>
-
+  </div>
+</section>
 
   <!-- DESCRIPCIÓN -->
 
@@ -119,11 +113,16 @@
     <div class="sample-grid">
 
       <figure class="sample-card">
-        <div class="sample-image">
-          <img
-            src="../assets/portfolio/tecnico-original.jpg"
-            alt="Fragmento del texto médico original en inglés"
-          >
+        <div
+      <button class="sample-image" type="button"
+      aria-label="Ampliar texto original"
+     data-lightbox="../assets/portfolio/tecnico-original.jpg">
+     <img
+     src="../assets/portfolio/tecnico-original.jpg"
+     alt="Fragmento del texto médico original en inglés">
+      <span class="zoom-hint">Ampliar imagen ↗</span>
+    </button>
+
         </div>
 
         <figcaption>
@@ -137,11 +136,15 @@
 
 
       <figure class="sample-card">
-        <div class="sample-image">
-          <img
-            src="../assets/portfolio/tecnico-traduccion.jpg"
-            alt="Fragmento traducido al español"
-          >
+        <div
+<button class="sample-image" type="button"
+  aria-label="Ampliar texto traducido"
+  data-lightbox="../assets/portfolio/tecnico-traduccion.jpg">
+  <img
+    src="../assets/portfolio/tecnico-traduccion.jpg"
+    alt="Fragmento traducido al español">
+  <span class="zoom-hint">Ampliar imagen ↗</span>
+</button>
         </div>
 
         <figcaption>
@@ -234,7 +237,16 @@
 
 <script src="../js/main.js"></script>
 <script src="../js/language.js"></script>
+  <script src="../js/portfolio-pages.js"></script>
 
+ 
+<div class="lightbox" id="image-lightbox" aria-hidden="true">
+  <button class="lightbox-close" type="button"
+    aria-label="Cerrar imagen">&times;</button>
+
+  <img src="" alt="" id="lightbox-image">
+</div> 
+  
 </body>
 </html>
 
