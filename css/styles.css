@@ -906,3 +906,210 @@ nav a:hover::after {
     }
 
 }
+
+
+/* =========================
+   HEADER RECTANGULAR
+========================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    margin: 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 1.1rem 7%;
+
+    background: rgba(245, 240, 232, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border: none;
+    border-bottom: 1px solid rgba(115, 133, 111, 0.14);
+    border-radius: 0;
+
+    box-shadow: 0 5px 20px rgba(46, 46, 46, 0.035);
+
+    z-index: 1000;
+}
+
+.logo {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--text);
+}
+
+/* NAVEGACIÓN DESKTOP */
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 2.2rem;
+}
+
+.nav-menu a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+
+    transition: color 0.3s ease;
+}
+
+.nav-menu a:hover {
+    color: var(--terracotta);
+}
+
+/* CONTROLES */
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+#language-switch {
+    border: 1px solid rgba(115, 133, 111, 0.25);
+    background: #E3EBDD;
+    color: var(--sage);
+
+    padding: 0.7rem 1.1rem;
+    border-radius: 999px;
+
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+#language-switch:hover {
+    background: var(--sage);
+    color: white;
+}
+
+/* BOTÓN DE LOS TRES GUIONES */
+
+.menu-toggle {
+    display: none;
+
+    width: 42px;
+    height: 42px;
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+
+    background: var(--sage);
+    border-radius: 10px;
+
+    transition: all 0.3s ease;
+}
+
+/* ANIMACIÓN DEL MENÚ */
+
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* =========================
+   RESPONSIVE HEADER
+========================= */
+
+@media (max-width: 900px) {
+
+    .header {
+        padding: 1rem 5%;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-menu {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        position: absolute;
+        top: 100%;
+        right: 0;
+
+        width: min(280px, 85vw);
+
+        padding: 0.8rem 1.5rem;
+
+        background: #F8F4EE;
+
+        border: 1px solid rgba(115, 133, 111, 0.15);
+        border-top: none;
+        border-radius: 0 0 0 18px;
+
+        box-shadow: 0 15px 30px rgba(46, 46, 46, 0.09);
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+
+        transition: all 0.3s ease;
+    }
+
+    .nav-menu.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav-menu a {
+        padding: 0.9rem 0;
+        border-bottom: 1px solid rgba(115, 133, 111, 0.12);
+    }
+
+    .nav-menu a:last-child {
+        border-bottom: none;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 0.88rem;
+    }
+
+    .header-controls {
+        gap: 0.5rem;
+    }
+
+    #language-switch {
+        padding: 0.6rem 0.85rem;
+        font-size: 0.85rem;
+    }
+
+}
+
