@@ -1,0 +1,250 @@
+
+/* =================================
+   PORTFOLIO - PÁGINAS INDIVIDUALES
+================================= */
+
+.project-page {
+    background: var(--bg);
+    overflow: hidden;
+}
+
+/* HERO */
+
+.project-hero {
+    padding: 5rem 10% 4rem;
+    background: var(--section);
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 3.5rem;
+    color: var(--sage);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.back-link:hover {
+    transform: translateX(-5px);
+}
+
+.project-tag {
+    display: inline-block;
+    padding: .5rem 1rem;
+    border-radius: 999px;
+    background: rgba(198, 137, 99, .14);
+    color: var(--terracotta);
+    font-size: .85rem;
+    font-weight: 600;
+    margin-bottom: 1.3rem;
+}
+
+.project-hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 1.08;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+}
+
+.project-intro {
+    max-width: 650px;
+    font-size: 1.15rem;
+    color: #666;
+}
+
+.project-divider {
+    height: 1px;
+    background: rgba(46, 46, 46, .12);
+    margin: 3rem 0 2rem;
+}
+
+/* PROJECT INFO */
+
+.project-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.project-info > div {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+}
+
+.info-label {
+    color: var(--sage);
+    font-size: .8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+.project-info p {
+    font-weight: 500;
+}
+
+/* DESCRIPTION */
+
+.project-description {
+    padding: 5rem 10%;
+    background: var(--bg);
+}
+
+.project-description h2,
+.samples-heading h2,
+.project-closing h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.project-description p {
+    max-width: 850px;
+    margin-bottom: 1rem;
+    color: #555;
+}
+
+/* SAMPLES */
+
+.project-samples {
+    padding: 5rem 10%;
+    background: var(--green-soft);
+}
+
+.samples-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 3rem;
+}
+
+.samples-heading p {
+    color: #666;
+}
+
+.sample-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.sample-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.sample-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px rgba(0,0,0,.09);
+}
+
+.sample-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #E8DDD0;
+    overflow: hidden;
+}
+
+.sample-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.sample-card figcaption {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+}
+
+.sample-card figcaption > span {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--terracotta);
+}
+
+.sample-card h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.05rem;
+}
+
+.sample-card figcaption p {
+    font-size: .9rem;
+    color: #777;
+}
+
+/* CLOSING */
+
+.project-closing {
+    padding: 5rem 10%;
+    text-align: center;
+    background: var(--section);
+}
+
+.project-closing p {
+    margin-bottom: 2rem;
+    color: #666;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .project-hero,
+    .project-description,
+    .project-samples,
+    .project-closing {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .project-info {
+        gap: 1.5rem;
+    }
+
+    .sample-grid {
+        gap: 1.2rem;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .project-hero {
+        padding-top: 3rem;
+    }
+
+    .back-link {
+        margin-bottom: 2.5rem;
+    }
+
+    .project-info {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+
+    .sample-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-description,
+    .project-samples,
+    .project-closing {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+    }
+
+    .project-description h2,
+    .samples-heading h2,
+    .project-closing h2 {
+        font-size: 1.7rem;
+    }
+}
