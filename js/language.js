@@ -1,224 +1,387 @@
 
 
-const translations = {
-  es: {
-    heroTag: "Traductora EN–ES",
-    heroTitle: "Traducciones que conectan ideas, culturas y audiencias.",
-    heroText: "Estudiante de Traducción Pública y egresada de Traducción Audiovisual. Ayudo a transformar contenidos en textos naturales, claros y culturalmente relevantes para nuevas audiencias.",
-    portfolioButton: "Ver portfolio",
-    contactButton: "Contacto",
+document.addEventListener("DOMContentLoaded", () => {
 
-    aboutTitle: "Sobre mí",
-    aboutText: "Soy estudiante de Traducción Pública de Inglés y egresada de la tecnicatura de Traducción Audiovisual. Me interesa especialmente la traducción de contenidos audiovisuales, digitales y de entretenimiento, con el objetivo de crear textos naturales que conecten con nuevas audiencias sin perder la intención del mensaje original.",
+    const languageButton = document.getElementById("language-switch");
 
-    servicesTitle: "Servicios",
-    serviceTitles: [
-      "Traducción Audiovisual",
-      "Contenidos Digitales",
-      "Videojuegos",
-      "Revisión Lingüística"
-    ],
-    serviceTexts: [
-      "Subtitulado y adaptación de contenidos audiovisuales.",
-      "Marketing, comunicación y materiales multimedia.",
-      "Traducción de contenidos orientados al sector gaming.",
-      "Corrección y edición de textos en español."
-    ],
+    let currentLanguage = localStorage.getItem("portfolioLanguage") || "es";
 
-    portfolioTitle: "Portfolio",
-    portfolioTitles: [
-      "Traducción Audiovisual",
-      "Marketing y Comunicación",
-      "Videojuegos"
-    ],
-    portfolioLinks: [
-      "Ver proyectos",
-      "Ver proyectos",
-      "Ver proyectos"
-    ],
+    const translations = {
 
-    toolsTitle: "Herramientas",
+        es: {
+            nav: [
+                "Sobre mí",
+                "Servicios",
+                "Portfolio",
+                "Contacto"
+            ],
 
-    contactTitle: "Contacto",
-    contactButtons: [
-      "Email",
-      "WhatsApp",
-      "LinkedIn",
-      "Instagram"
-    ],
+            hero: {
+                tag: "Traductora EN–ES",
+                title: "Traducciones profesionales que conectan ideas, culturas y audiencias.",
+                description: "Estudiante de Traducción Pública y egresada de Traducción Audiovisual en la Universidad del Museo Social Argentino. Ayudo a transformar contenidos en textos naturales, claros y culturalmente relevantes para nuevas audiencias.",
+                buttons: ["Ver portfolio", "Contacto"]
+            },
 
-    footerTagline: "Traductora EN–ES",
-    footerDescription: "Traducción y adaptación de contenidos para conectar idiomas, culturas y audiencias.",
-    footerHeadings: [
-      "Servicios",
-      "Portfolio",
-      "Contacto"
-    ],
-    footerServices: [
-      "Traducción audiovisual",
-      "Contenidos digitales",
-      "Videojuegos y entretenimiento",
-      "Revisión lingüística"
-    ],
-    footerPortfolio: [
-      "Sobre mí",
-      "Proyectos",
-      "Contacto"
-    ],
-    footerEmail: "✉ tomasellokatharina@gmail.com",
-    footerWhatsApp: "☏ WhatsApp",
-    footerLocation: "Buenos Aires, Argentina",
-    copyright: "© 2026 Katharina Gala Tomasello",
-    footerBottom: "Traductora EN–ES · Buenos Aires, Argentina"
-  },
+            about: {
+                title: "Sobre mí",
+                description: "Mi nombre es Katharina Tomasello. Soy estudiante de Traducción Pública de Inglés y egresada de la tecnicatura de Traducción Audiovisual en la Universidad del Museo Social Argentino. Poseo experiencia en diversas áreas de traducción, sin embargo, me interesa especialmente la traducción de contenidos audiovisuales, digitales y de entretenimiento. Sostengo el objetivo de crear textos naturales que conecten con nuevas audiencias sin perder la intención del mensaje original."
+            },
 
-  en: {
-    heroTag: "EN–ES Translator",
-    heroTitle: "Translations that connect ideas, cultures and audiences.",
-    heroText: "Public Translation student and Audiovisual Translation graduate. I help transform content into natural, clear and culturally relevant texts for new audiences.",
-    portfolioButton: "View portfolio",
-    contactButton: "Contact me",
+            services: {
+                title: "Servicios",
+                cards: [
+                    {
+                        title: "Traducción audiovisual",
+                        description: "Subtitulado y adaptación de contenidos audiovisuales."
+                    },
+                    {
+                        title: "Traducción de contenidos digitales",
+                        description: "Marketing, comunicación y materiales multimedia."
+                    },
+                    {
+                        title: "Localización de videojuegos",
+                        description: "Traducción de contenidos orientados al sector gaming."
+                    },
+                    {
+                        title: "Traducción técnico-científica",
+                        description: "Traducción de textos de ciencia aplicada, tecnología, industria e investigación académica."
+                    },
+                    {
+                        title: "Revisión Lingüística",
+                        description: "Corrección y edición de textos en español."
+                    }
+                ]
+            },
 
-    aboutTitle: "About me",
-    aboutText: "I am currently studying for a degree in Public Translation (English) and have graduated from a technical program in Audiovisual Translation. I am particularly interested in translating audiovisual, digital and entertainment content, creating natural-sounding texts that connect with new audiences while preserving the original message and intent.",
+            portfolio: {
+                title: "Portfolio",
+                cards: [
+                    "Traducción Audiovisual",
+                    "Marketing y Comunicación",
+                    "Localización de videojuegos",
+                    "Técnico-científica"
+                ],
+                link: "Ver proyectos"
+            },
 
-    servicesTitle: "Services",
-    serviceTitles: [
-      "Audiovisual Translation",
-      "Digital Content",
-      "Video Games",
-      "Proofreading & Editing"
-    ],
-    serviceTexts: [
-      "Subtitling and adaptation of audiovisual content.",
-      "Marketing, communications and multimedia materials.",
-      "Translation of content for the gaming industry.",
-      "Proofreading and editing of Spanish texts."
-    ],
+            tools: {
+                title: "Herramientas"
+            },
 
-    portfolioTitle: "Portfolio",
-    portfolioTitles: [
-      "Audiovisual Translation",
-      "Marketing & Communications",
-      "Video Games"
-    ],
-    portfolioLinks: [
-      "View projects",
-      "View projects",
-      "View projects"
-    ],
+            contact: {
+                title: "Contacto",
+                buttons: [
+                    "Email",
+                    "WhatsApp",
+                    "LinkedIn",
+                    "Instagram"
+                ]
+            },
 
-    toolsTitle: "Tools",
+            footer: {
+                brand: {
+                    subtitle: "Traductora EN–ES",
+                    description: "Traducción y adaptación de contenidos para conectar idiomas, culturas y audiencias."
+                },
 
-    contactTitle: "Get in touch",
-    contactButtons: [
-      "Email",
-      "WhatsApp",
-      "LinkedIn",
-      "Instagram"
-    ],
+                services: [
+                    "Servicios",
+                    "Traducción audiovisual",
+                    "Contenidos digitales",
+                    "Localización de videojuegos",
+                    "Revisión lingüística",
+                    "Traducción técnico-científica"
+                ],
 
-    footerTagline: "EN–ES Translator",
-    footerDescription: "Translation and content adaptation to connect languages, cultures and audiences.",
-    footerHeadings: [
-      "Services",
-      "Portfolio",
-      "Contact"
-    ],
-    footerServices: [
-      "Audiovisual translation",
-      "Digital content",
-      "Video games & entertainment",
-      "Proofreading & editing"
-    ],
-    footerPortfolio: [
-      "About me",
-      "Projects",
-      "Contact"
-    ],
-    footerEmail: "✉ tomasellokatharina@gmail.com",
-    footerWhatsApp: "☏ WhatsApp",
-    footerLocation: "Buenos Aires, Argentina",
-    copyright: "© 2026 Katharina Gala Tomasello",
-    footerBottom: "EN–ES Translator · Buenos Aires, Argentina"
-  }
-};
+                portfolio: [
+                    "Portfolio",
+                    "Sobre mí",
+                    "Proyectos",
+                    "Contacto"
+                ],
 
-let currentLanguage = "es";
+                contact: {
+                    title: "Contacto",
+                    email: "✉ tomasellokatharina@gmail.com",
+                    whatsapp: "☏ WhatsApp",
+                    location: "Buenos Aires, Argentina. Ofreciendo traducciones para todo el mundo."
+                },
 
-function setTexts(selector, values) {
-  const elements = document.querySelectorAll(selector);
+                bottom: [
+                    "© 2026 Katharina Gala Tomasello",
+                    "Traductora English-Español · Buenos Aires, Argentina"
+                ]
+            }
+        },
 
-  elements.forEach((element, index) => {
-    if (values[index] !== undefined) {
-      element.textContent = values[index];
+        en: {
+            nav: [
+                "About",
+                "Services",
+                "Portfolio",
+                "Contact"
+            ],
+
+            hero: {
+                tag: "English–Spanish Translator",
+                title: "Professional translations that connect ideas, cultures and audiences.",
+                description: "Public Translation student and graduate of the Audiovisual Translation program at Universidad del Museo Social Argentino. I help transform content into natural, clear and culturally relevant texts for new audiences.",
+                buttons: ["View portfolio", "Contact me"]
+            },
+
+            about: {
+                title: "About me",
+                description: "My name is Katharina Tomasello. I am currently pursuing a degree in Public Translation (English) and hold a technical degree in Audiovisual Translation from Universidad del Museo Social Argentino. I have experience across different areas of translation, with a particular interest in audiovisual, digital and entertainment content. My goal is to create natural-sounding texts that connect with new audiences while preserving the original message and intent."
+            },
+
+            services: {
+                title: "Services",
+                cards: [
+                    {
+                        title: "Audiovisual Translation",
+                        description: "Subtitling and adaptation of audiovisual content."
+                    },
+                    {
+                        title: "Digital Content Translation",
+                        description: "Marketing, communications and multimedia materials."
+                    },
+                    {
+                        title: "Video Game Localization",
+                        description: "Translation and adaptation of content for the gaming industry."
+                    },
+                    {
+                        title: "Technical and Scientific Translation",
+                        description: "Translation of texts related to applied science, technology, industry and academic research."
+                    },
+                    {
+                        title: "Proofreading and Editing",
+                        description: "Spanish-language proofreading, editing and revision."
+                    }
+                ]
+            },
+
+            portfolio: {
+                title: "Portfolio",
+                cards: [
+                    "Audiovisual Translation",
+                    "Marketing and Communications",
+                    "Video Game Localization",
+                    "Technical and Scientific Translation"
+                ],
+                link: "View projects"
+            },
+
+            tools: {
+                title: "Tools"
+            },
+
+            contact: {
+                title: "Get in touch",
+                buttons: [
+                    "Email",
+                    "WhatsApp",
+                    "LinkedIn",
+                    "Instagram"
+                ]
+            },
+
+            footer: {
+                brand: {
+                    subtitle: "English–Spanish Translator",
+                    description: "Translation and content adaptation to connect languages, cultures and audiences."
+                },
+
+                services: [
+                    "Services",
+                    "Audiovisual Translation",
+                    "Digital Content Translation",
+                    "Video Game Localization",
+                    "Proofreading and Editing",
+                    "Technical and Scientific Translation"
+                ],
+
+                portfolio: [
+                    "Portfolio",
+                    "About me",
+                    "Projects",
+                    "Contact"
+                ],
+
+                contact: {
+                    title: "Contact",
+                    email: "✉ tomasellokatharina@gmail.com",
+                    whatsapp: "☏ WhatsApp",
+                    location: "Buenos Aires, Argentina. Providing translation services worldwide."
+                },
+
+                bottom: [
+                    "© 2026 Katharina Gala Tomasello",
+                    "English–Spanish Translator · Buenos Aires, Argentina"
+                ]
+            }
+        }
+    };
+
+
+    function setText(selector, text) {
+        const element = document.querySelector(selector);
+        if (element) element.textContent = text;
     }
-  });
-}
 
-function changeLanguage() {
-  currentLanguage = currentLanguage === "es" ? "en" : "es";
+    function setList(selector, values) {
+        const elements = document.querySelectorAll(selector);
 
-  const t = translations[currentLanguage];
+        elements.forEach((element, index) => {
+            if (values[index] !== undefined) {
+                element.textContent = values[index];
+            }
+        });
+    }
 
-  // HERO
-  setTexts(".hero-tag", [t.heroTag]);
-  setTexts(".hero h1", [t.heroTitle]);
-  setTexts(".hero p", [t.heroText]);
-  setTexts(".hero-buttons .btn-primary", [t.portfolioButton]);
-  setTexts(".hero-buttons .btn-secondary", [t.contactButton]);
 
-  // ABOUT
-  setTexts("#about h2", [t.aboutTitle]);
-  setTexts("#about p", [t.aboutText]);
+    function updateLanguage(language) {
 
-  // SERVICES
-  setTexts("#services h2", [t.servicesTitle]);
-  setTexts("#services .card h3", t.serviceTitles);
-  setTexts("#services .card p", t.serviceTexts);
+        const t = translations[language];
 
-  // PORTFOLIO
-  setTexts("#portfolio h2", [t.portfolioTitle]);
-  setTexts("#portfolio .card h3", t.portfolioTitles);
-  setTexts("#portfolio .card p", t.portfolioLinks);
+        // DOCUMENT
+        document.documentElement.lang = language;
 
-  // TOOLS
-  setTexts("body > .section:not(#about):not(#services):not(#portfolio):not(#contact) h2", [t.toolsTitle]);
+        // HEADER
+        setList(".header nav a", t.nav);
 
-  // CONTACT
-  setTexts("#contact h2", [t.contactTitle]);
-  setTexts("#contact .contact-buttons a", t.contactButtons);
+        // HERO
+        setText(".hero-tag", t.hero.tag);
+        setText(".hero h1", t.hero.title);
+        setText(".hero-content > p", t.hero.description);
+        setList(".hero-buttons a", t.hero.buttons);
 
-  // FOOTER
-  setTexts(".footer-brand span", [t.footerTagline]);
-  setTexts(".footer-brand p", [t.footerDescription]);
+        // ABOUT
+        setText("#about h2", t.about.title);
+        setText("#about p", t.about.description);
 
-  setTexts(".footer-column h3", t.footerHeadings);
+        // SERVICES
+        setText("#services h2", t.services.title);
 
-  setTexts(".footer-column:nth-child(2) a", t.footerServices);
-  setTexts(".footer-column:nth-child(3) a", t.footerPortfolio);
+        const serviceCards = document.querySelectorAll("#services .card");
 
-  setTexts(".footer-contact a:not(.footer-instagram)", [
-    t.footerEmail,
-    t.footerWhatsApp
-  ]);
+        serviceCards.forEach((card, index) => {
+            const data = t.services.cards[index];
+            if (!data) return;
 
-  setTexts(".footer-contact p", [t.footerLocation]);
+            setTextFromElement(card, "h3", data.title);
+            setTextFromElement(card, "p", data.description);
+        });
 
-  setTexts(".footer-bottom span", [
-    t.copyright,
-    t.footerBottom
-  ]);
+        // PORTFOLIO
+        setText("#portfolio h2", t.portfolio.title);
 
-  // PAGE LANGUAGE
-  document.documentElement.lang = currentLanguage;
+        const portfolioCards = document.querySelectorAll("#portfolio .card");
 
-  // BUTTON
-  document.getElementById("language-switch").textContent =
-    currentLanguage === "es" ? "ES | EN" : "EN | ES";
-}
+        portfolioCards.forEach((card, index) => {
+            if (!t.portfolio.cards[index]) return;
 
-// Connect the button
-document
-  .getElementById("language-switch")
-  .addEventListener("click", changeLanguage);
+            setTextFromElement(card, "h3", t.portfolio.cards[index]);
+            setTextFromElement(card, "p", t.portfolio.link);
+        });
+
+        // TOOLS
+        const sections = document.querySelectorAll("body > section.section");
+        if (sections[3]) {
+            setTextFromElement(sections[3], "h2", t.tools.title);
+        }
+
+        // CONTACT
+        setText("#contact h2", t.contact.title);
+        setList("#contact .contact-buttons a", t.contact.buttons);
+
+        // FOOTER - BRAND
+        setText(".footer-brand span", t.footer.brand.subtitle);
+        setText(".footer-brand p", t.footer.brand.description);
+
+        // FOOTER - SERVICES
+        const footerServiceLinks = document.querySelectorAll(
+            ".footer-content > .footer-column:nth-child(2) a"
+        );
+
+        const serviceFooterTexts = t.footer.services.slice(1);
+
+        footerServiceLinks.forEach((link, index) => {
+            if (serviceFooterTexts[index]) {
+                link.textContent = serviceFooterTexts[index];
+            }
+        });
+
+        setText(
+            ".footer-content > .footer-column:nth-child(2) h3",
+            t.footer.services[0]
+        );
+
+        // FOOTER - PORTFOLIO
+        const footerPortfolioLinks = document.querySelectorAll(
+            ".footer-content > .footer-column:nth-child(3) a"
+        );
+
+        footerPortfolioLinks.forEach((link, index) => {
+            if (t.footer.portfolio[index + 1]) {
+                link.textContent = t.footer.portfolio[index + 1];
+            }
+        });
+
+        setText(
+            ".footer-content > .footer-column:nth-child(3) h3",
+            t.footer.portfolio[0]
+        );
+
+        // FOOTER - CONTACT
+        setText(".footer-contact h3", t.footer.contact.title);
+
+        const footerContactLinks = document.querySelectorAll(
+            ".footer-contact > a:not(.footer-instagram)"
+        );
+
+        if (footerContactLinks[0]) {
+            footerContactLinks[0].textContent = t.footer.contact.email;
+        }
+
+        if (footerContactLinks[1]) {
+            footerContactLinks[1].textContent = t.footer.contact.whatsapp;
+        }
+
+        setText(".footer-contact p", t.footer.contact.location);
+
+        // FOOTER - COPYRIGHT
+        setList(".footer-bottom span", t.footer.bottom);
+
+        // LANGUAGE BUTTON
+        if (languageButton) {
+            languageButton.setAttribute(
+                "aria-label",
+                language === "es" ? "Switch to English" : "Cambiar a español"
+            );
+        }
+
+        localStorage.setItem("portfolioLanguage", language);
+
+        currentLanguage = language;
+    }
+
+
+    function setTextFromElement(parent, selector, text) {
+        const element = parent.querySelector(selector);
+        if (element) element.textContent = text;
+    }
+
+
+    // LANGUAGE SWITCH
+    if (languageButton) {
+        languageButton.addEventListener("click", () => {
+            const newLanguage = currentLanguage === "es" ? "en" : "es";
+            updateLanguage(newLanguage);
+        });
+    }
+
+    // INITIAL LANGUAGE
+    updateLanguage(currentLanguage);
+
+});
